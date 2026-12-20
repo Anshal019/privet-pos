@@ -1,5 +1,7 @@
 # Changelog
 
+P02 adds a responsive React design system, packaged local UI, host connection feedback, accessible practice controls and automated browser verification.
+
 ## Unreleased
 
 Initial Phase P00 product, architecture, research and verification plans.

@@ -15,7 +15,9 @@ Checkboxes track independent acceptance tasks. P00 research is a planning delive
 ## P02 Design system
 
 - [ ] Navigate cashier primitives by keyboard and screen reader.
-- [ ] Verify narrow-screen error and offline states.
+  - [x] Verify keyboard focus, named controls, accessibility tree and live regions in Chrome.
+  - [ ] Verify spoken feedback with Narrator or NVDA on Windows.
+- [x] Verify narrow-screen error and offline states.
 
 ## P03 Onboarding
 
