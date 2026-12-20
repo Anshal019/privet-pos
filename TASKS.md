@@ -9,8 +9,8 @@ Checkboxes track independent acceptance tasks. P00 research is a planning delive
 
 ## P01 Foundation
 
-- [ ] Package loopback host and verify cold start.
-- [ ] Migrate an empty database and recover after interrupted initialization.
+- [x] Package loopback host and verify cold start.
+- [x] Migrate an empty database and recover after interrupted initialization.
 
 ## P02 Design system
 
@@ -126,3 +126,4 @@ Checkboxes track independent acceptance tasks. P00 research is a planning delive
 
 - [ ] Complete pilot and professional compliance review.
 - [ ] Verify distribution, support and restore documentation.
+
