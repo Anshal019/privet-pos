@@ -1,0 +1,4 @@
+# Logical database
+Business owns branches, counters, roles, fiscal years and invoice series. Products have SKUs, units, variants and effective-dated prices and tax classifications. Sale lines snapshot descriptions, unit scale, quantities, discounts and tax components. Store monetary results in minor units with a currency code. Use fixed-scale quantities and explicit rounding boundaries.
+
+Unique constraints cover issuer/year/series/number and business/terminal/request key. Stock movements reference a document line, location and optional batch. Compute balance from movements and reconcile cached balances. Journal entries have at least two lines and balanced debits and credits per currency. Corrections link original postings. Audit records include actor, approval, action, reason and timestamps. Migrations carry a schema version and require a verified pre-update snapshot.

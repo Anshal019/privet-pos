@@ -1,0 +1,2 @@
+# Hardware qualification
+No device model has been qualified. Record model, firmware, OS, connection, driver, permission, tested operations and failure recovery. Test 58/80 mm and A4 printing for long names, Indian scripts, totals and page overflow. Verify barcode scanner keyboard layouts, label alignment, scale units and stable readings, cash drawer authorization and customer-display privacy. On iOS and Android validate each USB, Bluetooth or network path on physical devices. A failed print must leave the sale committed.

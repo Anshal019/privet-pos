@@ -1,0 +1,2 @@
+# Deployment plan
+Install the service and local UI under a least-privilege OS account. Place encrypted data on local storage with owner-controlled backups. Bind loopback initially. LAN setup explicitly enrolls terminals and selects an interface. Keep customer-hosted dashboard access scoped to roles. Establish signed packages, repeatable builds, dependency inventory and rollback before distributing installers. Mobile signing and store distribution require separate device validation.
