@@ -126,4 +126,3 @@ Checkboxes track independent acceptance tasks. P00 research is a planning delive
 
 - [ ] Complete pilot and professional compliance review.
 - [ ] Verify distribution, support and restore documentation.
-

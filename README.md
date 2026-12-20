@@ -8,4 +8,3 @@ Start with the [product requirements](docs/PRD.md), [architecture](docs/ARCHITEC
 ## Development host
 
 Install Python 3.12 and uv, then run uv sync --locked. Start with uv run private-pos --database business.db. Enter a customer-held 32-byte key encoded as 64 hexadecimal characters at the hidden prompt. Retain that key for subsequent starts. The /health endpoint reports foundation status. Run uv run pytest -q for the foundation checks. Startup initializes or validates the encrypted database before accepting requests. The parent directory must already exist. Use --key-stdin only with a private input pipe. Owner key provisioning and business workflows remain pending.
-
