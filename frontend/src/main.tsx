@@ -178,31 +178,6 @@ function App() {
           {page === "Overview" ? (
             <>
               <Onboarding />
-              <section className="welcome card">
-                <div>
-                  <p className="eyebrow">GETTING STARTED</p>
-                  <h2>Build on a private foundation.</h2>
-                  <p>
-                    Explore the interface controls alongside your local business setup.
-                  </p>
-                  <Button
-                    className="primary"
-                    onClick={() => setPage("Design system")}
-                  >
-                    Explore design system <span aria-hidden="true">→</span>
-                  </Button>
-                </div>
-                <div className="foundation">
-                  <span aria-hidden="true">✓</span>
-                  <h3>Foundation verified</h3>
-                  <p>
-                    Encrypted database initialization
-                    <br />
-                    Process recovery verified
-                  </p>
-                  <small>Foundation verification · P01</small>
-                </div>
-              </section>
               <section className="card">
                 <div className="section-heading">
                   <h2>Business tools</h2>

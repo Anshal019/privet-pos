@@ -21,6 +21,13 @@ export function Onboarding() {
   const token = useRef("");
   const requestId = useRef(crypto.randomUUID());
   const heading = useRef<HTMLHeadingElement>(null);
+  const focusAfterSave = useRef(false);
+  useEffect(() => {
+    if (saved && focusAfterSave.current) {
+      heading.current?.focus();
+      focusAfterSave.current = false;
+    }
+  }, [saved]);
   async function load() {
     setStatus("loading"); setError("");
     try {
@@ -58,8 +65,8 @@ export function Onboarding() {
         setError(response.status === 422 ? "Check the fiscal start date and GSTIN. A registered business requires 15 uppercase letters or digits." : "Setup could not be saved. Try again.");
         setStatus("ready"); setReview(false); return;
       }
+      focusAfterSave.current = true;
       setSaved(data.profile); setStatus("ready");
-      requestAnimationFrame(() => heading.current?.focus());
     } catch {
       setStatus("ready");
       setError("The host did not confirm the save. Retry with the same entries to recover the result safely.");

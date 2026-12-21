@@ -21,8 +21,8 @@ Checkboxes track independent acceptance tasks. P00 research is a planning delive
 
 ## P03 Onboarding
 
-- [ ] Persist branch, currency and fiscal year offline.
-- [ ] Reject duplicate initialization after restart.
+- [x] Persist branch, currency and fiscal year offline.
+- [x] Reject duplicate initialization after restart.
 
 ## P04 Identity
 
