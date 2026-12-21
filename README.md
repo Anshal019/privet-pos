@@ -7,6 +7,8 @@ Start with the [product requirements](docs/PRD.md), [architecture](docs/ARCHITEC
 
 The P02 interface is available at http://127.0.0.1:8765/ after starting the host. It includes connection status and a labeled design-system preview. Business workflows remain in development.
 
+The P03 branch adds initial business setup on the overview page. Enter the business identity, first branch and counter, address, currency, fiscal year and GST registration. Review before confirming. The encrypted local database retains the configuration across restarts. Owner accounts and permissions are planned for P04.
+
 ## UI development
 
 Inside frontend, run npm ci, npm run build and npm test. Browser tests use locally installed Chrome and a disposable encrypted host. Build the UI before uv build so the wheel contains current assets. Generated static assets are committed for Python-only installs. The browser loads all UI resources from the local host.

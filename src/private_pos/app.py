@@ -6,6 +6,7 @@ from fastapi.responses import RedirectResponse
 from contextlib import asynccontextmanager
 from pathlib import Path
 from private_pos.database import connect
+from private_pos.onboarding import setup_routes
 
 app = FastAPI(title="Private POS", docs_url=None, redoc_url=None)
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost", "testserver"])
@@ -32,6 +33,7 @@ def create_app(path: Path, key: bytes) -> FastAPI:
     service.add_middleware(TrustedHostMiddleware,
                           allowed_hosts=["127.0.0.1", "localhost"])
     service.add_api_route("/health", health, methods=["GET"])
+    service.include_router(setup_routes(path, key))
     assets = Path(__file__).parent / "static"
     if assets.is_dir():
         service.mount("/ui", StaticFiles(directory=assets, html=True), name="ui")
@@ -50,5 +52,7 @@ def create_app(path: Path, key: bytes) -> FastAPI:
         )
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["Referrer-Policy"] = "no-referrer"
+        if request.url.path.startswith("/v1/"):
+            response.headers["Cache-Control"] = "no-store"
         return response
     return service

@@ -16,3 +16,7 @@ Host status comes from /health with a four-second timeout and periodic checks. B
 ## Verification
 
 Eight browser tests cover keyboard entry, validation, modal focus, connection failure/recovery, browser offline events, accessibility-tree names and six feedback states at 320, 768, 1024 and 1440 pixels. Axe reported no violations in the tested states. Desktop and narrow screenshots were inspected. Automated tree and live-region verification passed. Spoken output with Narrator or NVDA remains unverified, so the screen-reader acceptance task stays open.
+
+## P03 onboarding
+
+The overview presents a business setup form until installation is complete. Fields include business identity, address, first branch and counter, currency, fiscal year and GST registration. A review step displays every value before confirmation. After saving, the page displays the persisted profile. The form keeps entered values when the host cannot be reached. The client reuses a UUID after an uncertain response so a retry retrieves the original result. Duplicate setup shows the existing profile. Spoken screen-reader behavior awaits the user's Windows check.

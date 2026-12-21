@@ -546,3 +546,4 @@ footer {
     scroll-behavior: auto !important;
   }
 }
+.setup-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 24px; margin-bottom:24px } .setup-actions { display:flex; gap:12px; flex-wrap:wrap } .profile-details { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px } .profile-details dt { font-size:12px; text-transform:capitalize; color:var(--muted) } .profile-details dd { margin:5px 0 0; overflow-wrap:anywhere } @media(max-width:600px) { .setup-grid,.profile-details { grid-template-columns:1fr } }

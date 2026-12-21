@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Button, Confirm, Notice } from "./components";
+import { Onboarding } from "./Onboarding";
 import "./styles.css";
 
 type Connection = "checking" | "connected" | "unavailable";
@@ -176,13 +177,13 @@ function App() {
           </section>
           {page === "Overview" ? (
             <>
+              <Onboarding />
               <section className="welcome card">
                 <div>
                   <p className="eyebrow">GETTING STARTED</p>
                   <h2>Build on a private foundation.</h2>
                   <p>
-                    Business onboarding arrives in the next phase. Explore the
-                    interface controls while setup is in development.
+                    Explore the interface controls alongside your local business setup.
                   </p>
                   <Button
                     className="primary"

@@ -1,5 +1,7 @@
 # Changelog
 
+P03 in progress. Added local business onboarding, encrypted schema migration, a review form and verification cases. Runtime verification is pending.
+
 P02 adds a responsive React design system, packaged local UI, host connection feedback, accessible practice controls and automated browser verification.
 
 ## Unreleased
