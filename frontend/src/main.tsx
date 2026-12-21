@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Button, Confirm, Notice } from "./components";
 import { Onboarding } from "./Onboarding";
+import { Identity } from "./Identity";
 import "./styles.css";
 
 type Connection = "checking" | "connected" | "unavailable";
@@ -17,6 +18,7 @@ function App() {
   >([]);
   const [error, setError] = useState("");
   const [previewState, setPreviewState] = useState("Empty");
+  const [identityEpoch, setIdentityEpoch] = useState(0);
   const search = useRef<HTMLInputElement>(null);
   const sequence = useRef(0);
   const checking = useRef(false);
@@ -177,7 +179,8 @@ function App() {
           </section>
           {page === "Overview" ? (
             <>
-              <Onboarding />
+              <Onboarding onSaved={() => setIdentityEpoch(value => value + 1)} />
+              <Identity key={identityEpoch} />
               <section className="card">
                 <div className="section-heading">
                   <h2>Business tools</h2>

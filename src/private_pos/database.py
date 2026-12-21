@@ -13,10 +13,10 @@ def connect(path: Path, key: bytes):
         database.execute("PRAGMA foreign_keys = ON")
         database.execute("PRAGMA synchronous = EXTRA")
         version = database.execute("PRAGMA user_version").fetchone()[0]
-        if version > 2:
+        if version > 3:
             raise ValueError("Unsupported database schema")
-        if version == 1:
-            backup_path = path.with_name(path.stem + ".pre-v2-" + uuid4().hex + ".db")
+        if version in (1, 2):
+            backup_path = path.with_name(path.stem + f".pre-v{version + 1}-" + uuid4().hex + ".db")
             backup = sqlite.connect(str(backup_path))
             try:
                 backup.execute(f"PRAGMA key = \"x'{key.hex()}'\"")
@@ -27,7 +27,7 @@ def connect(path: Path, key: bytes):
                 backup.close()
         database.execute("BEGIN IMMEDIATE")
         version = database.execute("PRAGMA user_version").fetchone()[0]
-        if version > 2:
+        if version > 3:
             raise ValueError("Unsupported database schema")
         if version == 0:
             database.execute("CREATE TABLE installation (id INTEGER PRIMARY KEY CHECK(id=1), created_at TEXT NOT NULL)")
@@ -44,6 +44,26 @@ def connect(path: Path, key: bytes):
                 "action TEXT NOT NULL, actor TEXT NOT NULL, created_at TEXT NOT NULL)"
             )
             database.execute("PRAGMA user_version = 2")
+        if version < 3:
+            database.execute(
+                "CREATE TABLE user_account (id INTEGER PRIMARY KEY, "
+                "username TEXT NOT NULL UNIQUE COLLATE NOCASE, display_name TEXT NOT NULL, "
+                "role TEXT NOT NULL CHECK(role IN ('owner','manager','cashier','accountant')), "
+                "password_hash TEXT NOT NULL, active INTEGER NOT NULL DEFAULT 1 CHECK(active IN (0,1)), "
+                "created_at TEXT NOT NULL)"
+            )
+            database.execute(
+                "CREATE TABLE auth_session (token_hash TEXT PRIMARY KEY, user_id INTEGER NOT NULL "
+                "REFERENCES user_account(id), csrf_token TEXT NOT NULL, "
+                "expires_at TEXT NOT NULL, revoked_at TEXT, created_at TEXT NOT NULL)"
+            )
+            database.execute(
+                "CREATE TABLE approval_event (id INTEGER PRIMARY KEY, action TEXT NOT NULL, "
+                "approved_by INTEGER NOT NULL REFERENCES user_account(id), "
+                "subject_user INTEGER NOT NULL REFERENCES user_account(id), "
+                "created_at TEXT NOT NULL)"
+            )
+            database.execute("PRAGMA user_version = 3")
         database.commit()
         return database
     except BaseException:

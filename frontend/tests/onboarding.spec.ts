@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
 test('onboarding reviews, saves locally and survives reload', async ({page}) => {
+  test.setTimeout(90000);
   await page.setViewportSize({width:390,height:844});
   await page.goto('/ui/');
   await page.getByLabel('Business name', {exact:true}).fill('Local Test Shop');
@@ -20,4 +21,30 @@ test('onboarding reviews, saves locally and survives reload', async ({page}) => 
   await expect(page.getByRole('button', {name:'Confirm business setup'})).toHaveCount(0);
   expect((await new AxeBuilder({page}).analyze()).violations).toEqual([]);
   await page.screenshot({path:'test-results/onboarding-saved.png',fullPage:true});
+  await expect(page.getByRole('heading', {name:'Accounts and permissions'})).toBeVisible();
+  await page.getByLabel('Username').fill('owner');
+  await page.getByLabel('Display name').fill('Test Owner');
+  await page.getByLabel('Password', {exact:true}).fill('correct horse battery staple');
+  await page.getByRole('button', {name:'Create owner'}).click();
+  await expect(page.getByRole('button', {name:'Sign in'})).toBeVisible({timeout:30000});
+  await page.getByLabel('Username').fill('owner');
+  await page.getByLabel('Password', {exact:true}).fill('correct horse battery staple');
+  await page.getByRole('button', {name:'Sign in'}).click();
+  await expect(page.getByText('Signed in as')).toBeVisible({timeout:30000});
+  await page.reload();
+  await expect(page.getByRole('heading', {name:'Grant account access'})).toBeVisible();
+  await page.getByLabel('Username').fill('cashier');
+  await page.getByLabel('Display name').fill('Counter Clerk');
+  await page.getByLabel('New account password').fill('cashier account password');
+  await page.getByLabel('Your password to approve this grant').fill('correct horse battery staple');
+  await page.getByRole('button', {name:'Approve and create account'}).click();
+  await expect(page.getByText('Counter Clerk')).toBeVisible({timeout:30000});
+  expect((await new AxeBuilder({page}).analyze()).violations).toEqual([]);
+  await page.getByRole('button', {name:'Sign out'}).click();
+  await page.getByLabel('Username').fill('cashier');
+  await page.getByLabel('Password', {exact:true}).fill('cashier account password');
+  await page.getByRole('button', {name:'Sign in'}).click();
+  await expect(page.getByText('Signed in as')).toContainText('Counter Clerk', {timeout:30000});
+  await expect(page.getByRole('button', {name:'Approve and create account'})).toHaveCount(0);
+  expect((await new AxeBuilder({page}).analyze()).violations).toEqual([]);
 });

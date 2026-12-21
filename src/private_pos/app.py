@@ -5,8 +5,10 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.responses import RedirectResponse
 from contextlib import asynccontextmanager
 from pathlib import Path
+import secrets
 from private_pos.database import connect
 from private_pos.onboarding import setup_routes
+from private_pos.identity import identity_routes
 
 app = FastAPI(title="Private POS", docs_url=None, redoc_url=None)
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost", "testserver"])
@@ -33,7 +35,9 @@ def create_app(path: Path, key: bytes) -> FastAPI:
     service.add_middleware(TrustedHostMiddleware,
                           allowed_hosts=["127.0.0.1", "localhost"])
     service.add_api_route("/health", health, methods=["GET"])
-    service.include_router(setup_routes(path, key))
+    setup_token = secrets.token_urlsafe(32)
+    service.include_router(setup_routes(path, key, setup_token))
+    service.include_router(identity_routes(path, key, setup_token))
     assets = Path(__file__).parent / "static"
     if assets.is_dir():
         service.mount("/ui", StaticFiles(directory=assets, html=True), name="ui")

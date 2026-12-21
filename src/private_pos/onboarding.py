@@ -41,9 +41,8 @@ class SetupCommand(BaseModel):
     profile: BusinessProfile
 
 
-def setup_routes(path: Path, key: bytes) -> APIRouter:
+def setup_routes(path: Path, key: bytes, setup_token: str) -> APIRouter:
     router = APIRouter(prefix="/v1")
-    setup_token = secrets.token_urlsafe(32)
 
     def require_local(request: Request):
         if not request.client or request.client.host not in ("127.0.0.1", "::1", "testclient"):
@@ -70,7 +69,11 @@ def setup_routes(path: Path, key: bytes) -> APIRouter:
         database = connect(path, key)
         try:
             row = database.execute("SELECT profile FROM business_setup WHERE id=1").fetchone()
-            return {"profile": response_profile(row), "setup_token": setup_token}
+            owner_exists = database.execute(
+                "SELECT 1 FROM user_account WHERE role='owner'"
+            ).fetchone() is not None
+            return {"profile": response_profile(row),
+                    "setup_token": None if owner_exists else setup_token}
         finally:
             database.close()
 

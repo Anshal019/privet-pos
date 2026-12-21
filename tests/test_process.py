@@ -51,7 +51,7 @@ def test_future_schema_is_preserved(tmp_path):
     key = secrets.token_bytes(32)
     path = tmp_path / "future.db"
     database = connect(path, key)
-    database.execute("PRAGMA user_version = 3")
+    database.execute("PRAGMA user_version = 4")
     database.close()
     original = path.read_bytes()
     with pytest.raises(ValueError, match="Unsupported"):
@@ -100,7 +100,7 @@ database.connect(Path(sys.argv[1]), bytes.fromhex(sys.stdin.readline().strip()))
                             input=key.hex(), text=True, timeout=15)
     assert result.returncode == 77
     database = connect(path, key)
-    assert database.execute("PRAGMA user_version").fetchone()[0] == 2
+    assert database.execute("PRAGMA user_version").fetchone()[0] == 3
     assert database.execute("PRAGMA integrity_check").fetchone()[0] == "ok"
     assert database.execute("SELECT count(*) FROM installation").fetchone()[0] == 1
     database.close()

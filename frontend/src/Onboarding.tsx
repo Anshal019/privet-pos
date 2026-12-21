@@ -12,7 +12,7 @@ const initial: Profile = {
   counter_name: "Counter 1", address: "", currency: "INR",
   fiscal_year_start: "", tax_registration: "unregistered", gstin: ""
 };
-export function Onboarding() {
+export function Onboarding({onSaved}: {onSaved?: () => void}) {
   const [profile, setProfile] = useState<Profile>(initial);
   const [saved, setSaved] = useState<Profile | null>(null);
   const [status, setStatus] = useState("loading");
@@ -67,6 +67,7 @@ export function Onboarding() {
       }
       focusAfterSave.current = true;
       setSaved(data.profile); setStatus("ready");
+      onSaved?.();
     } catch {
       setStatus("ready");
       setError("The host did not confirm the save. Retry with the same entries to recover the result safely.");
@@ -84,7 +85,7 @@ export function Onboarding() {
     {error && <Notice error>{error}</Notice>}
     <dl className="profile-details">{Object.entries(saved).map(([key, value]) =>
       <div key={key}><dt>{key.replaceAll("_", " ")}</dt><dd>{value || "Not supplied"}</dd></div>)}</dl>
-    <p className="muted">User accounts and permission management arrive in P04.</p>
+    <p className="muted">Set up an owner account below to control access.</p>
   </section>;
   return <section className="card">
     <h2>Set up your business</h2>

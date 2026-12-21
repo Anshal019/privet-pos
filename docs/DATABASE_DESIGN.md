@@ -6,3 +6,7 @@ Unique constraints cover issuer/year/series/number and business/terminal/request
 ## P03 schema
 
 Schema version 2 adds one business_setup row with a unique request UUID, JSON profile and creation timestamp. The record contains the first branch and counter until later modules introduce their own tables. An audit_event row records the local setup action. Both writes share one transaction. The version 1 migration creates an encrypted, integrity-checked snapshot before changing the schema. A failed migration leaves the earlier schema usable. Migration backups retain the customer's existing database key. Full backup lifecycle remains P08.
+
+## P04 identity schema
+
+Schema version 3 adds user_account, auth_session and approval_event. Usernames are unique without case sensitivity. Roles are constrained to owner, manager, cashier and accountant. Passwords use per-user random salts and scrypt with N=2^17, r=8 and p=1. Session cookie values are random and only their SHA-256 digests are stored. CSRF tokens are stored inside the encrypted database and returned only to the authenticated local browser. Sessions have a 12-hour expiry and an optional revocation timestamp. Granting an account writes the account, approval record and audit event in one transaction; a failed approval write rolls back the account. A version 2 migration first creates an encrypted, integrity-checked pre-v3 copy. Password and database-key recovery remain separate future work.

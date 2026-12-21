@@ -26,8 +26,8 @@ Checkboxes track independent acceptance tasks. P00 research is a planning delive
 
 ## P04 Identity
 
-- [ ] Authenticate offline with revocable sessions.
-- [ ] Deny cashier-only access to owner actions and record approval.
+- [x] Authenticate offline with revocable sessions.
+- [x] Deny cashier-only access to owner actions and record approval.
 
 ## P05 Products
 
