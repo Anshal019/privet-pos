@@ -13,9 +13,9 @@ def connect(path: Path, key: bytes):
         database.execute("PRAGMA foreign_keys = ON")
         database.execute("PRAGMA synchronous = EXTRA")
         version = database.execute("PRAGMA user_version").fetchone()[0]
-        if version > 3:
+        if version > 4:
             raise ValueError("Unsupported database schema")
-        if version in (1, 2):
+        if version in (1, 2, 3):
             backup_path = path.with_name(path.stem + f".pre-v{version + 1}-" + uuid4().hex + ".db")
             backup = sqlite.connect(str(backup_path))
             try:
@@ -27,7 +27,7 @@ def connect(path: Path, key: bytes):
                 backup.close()
         database.execute("BEGIN IMMEDIATE")
         version = database.execute("PRAGMA user_version").fetchone()[0]
-        if version > 3:
+        if version > 4:
             raise ValueError("Unsupported database schema")
         if version == 0:
             database.execute("CREATE TABLE installation (id INTEGER PRIMARY KEY CHECK(id=1), created_at TEXT NOT NULL)")
@@ -64,6 +64,29 @@ def connect(path: Path, key: bytes):
                 "created_at TEXT NOT NULL)"
             )
             database.execute("PRAGMA user_version = 3")
+        if version < 4:
+            database.execute(
+                "CREATE TABLE catalog_product (id INTEGER PRIMARY KEY, "
+                "sku TEXT NOT NULL UNIQUE COLLATE NOCASE, name TEXT NOT NULL, "
+                "category TEXT NOT NULL, image_mime TEXT, image_data BLOB, "
+                "created_at TEXT NOT NULL)"
+            )
+            database.execute(
+                "CREATE TABLE catalog_variant (id INTEGER PRIMARY KEY, "
+                "product_id INTEGER NOT NULL REFERENCES catalog_product(id), "
+                "sku TEXT NOT NULL UNIQUE COLLATE NOCASE, name TEXT NOT NULL, "
+                "unit TEXT NOT NULL CHECK(unit IN ('each','kg','g','l','ml','m','cm')), "
+                "barcode TEXT NOT NULL COLLATE NOCASE, "
+                "mrp_minor INTEGER NOT NULL CHECK(mrp_minor>=0), "
+                "purchase_minor INTEGER NOT NULL CHECK(purchase_minor>=0), "
+                "sell_minor INTEGER NOT NULL CHECK(sell_minor>=0), "
+                "tax_class TEXT NOT NULL, created_at TEXT NOT NULL)"
+            )
+            database.execute(
+                "CREATE UNIQUE INDEX catalog_barcode_unique ON catalog_variant(barcode) "
+                "WHERE barcode<>''"
+            )
+            database.execute("PRAGMA user_version = 4")
         database.commit()
         return database
     except BaseException:

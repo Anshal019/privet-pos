@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import { Button, Confirm, Notice } from "./components";
 import { Onboarding } from "./Onboarding";
 import { Identity } from "./Identity";
+import { Catalog } from "./Catalog";
 import "./styles.css";
 
 type Connection = "checking" | "connected" | "unavailable";
@@ -80,7 +81,6 @@ function App() {
   }
   const modules = [
     "Billing",
-    "Products",
     "Inventory",
     "Customers",
     "Suppliers",
@@ -107,7 +107,7 @@ function App() {
         </p>
         <nav aria-label="Workspace">
           <p className="nav-label">WORKSPACE</p>
-          {["Overview", "Design system"].map((name) => (
+          {["Overview", "Products", "Design system"].map((name) => (
             <Button
               key={name}
               className={page === name ? "nav active" : "nav"}
@@ -144,12 +144,12 @@ function App() {
               <h1>
                 {page === "Overview"
                   ? "A place for your business."
-                  : "Designed for the counter."}
+                  : page === "Products" ? "Your product catalogue." : "Designed for the counter."}
               </h1>
               <p className="subtitle">
                 {page === "Overview"
                   ? "Your local workspace is taking shape."
-                  : "Keyboard-ready controls and clear feedback for everyday work."}
+                  : page === "Products" ? "Manage variants and exchange CSV files offline." : "Keyboard-ready controls and clear feedback for everyday work."}
               </p>
             </div>
           </div>
@@ -199,7 +199,7 @@ function App() {
                 </ul>
               </section>
             </>
-          ) : (
+          ) : page === "Products" ? <Catalog /> : (
             <>
               <div className="preview-label">
                 <strong>Interaction preview</strong>

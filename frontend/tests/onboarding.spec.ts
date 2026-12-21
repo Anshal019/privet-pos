@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
 test('onboarding reviews, saves locally and survives reload', async ({page}) => {
-  test.setTimeout(90000);
+  test.setTimeout(180000);
   await page.setViewportSize({width:390,height:844});
   await page.goto('/ui/');
   await page.getByLabel('Business name', {exact:true}).fill('Local Test Shop');
@@ -46,5 +46,54 @@ test('onboarding reviews, saves locally and survives reload', async ({page}) => 
   await page.getByRole('button', {name:'Sign in'}).click();
   await expect(page.getByText('Signed in as')).toContainText('Counter Clerk', {timeout:30000});
   await expect(page.getByRole('button', {name:'Approve and create account'})).toHaveCount(0);
+  expect((await new AxeBuilder({page}).analyze()).violations).toEqual([]);
+  await page.getByRole('button', {name:'Products',exact:true}).click();
+  await expect(page.getByRole('heading', {name:'Product catalogue',exact:true})).toBeVisible();
+  await expect(page.getByRole('button', {name:'Save variant'})).toHaveCount(0);
+  await page.getByRole('button', {name:'Overview',exact:true}).click();
+  await page.getByRole('button', {name:'Sign out'}).click();
+  await page.getByLabel('Username').fill('owner');
+  await page.getByLabel('Password', {exact:true}).fill('correct horse battery staple');
+  await page.getByRole('button', {name:'Sign in'}).click();
+  await expect(page.getByText('Signed in as')).toContainText('Test Owner', {timeout:30000});
+  await page.getByRole('button', {name:'Products',exact:true}).click();
+  await page.getByLabel('product sku').fill('TEA-001');
+  await page.getByLabel('product name').fill('Leaf tea');
+  await page.getByLabel('category').fill('Grocery');
+  await page.getByLabel('variant sku').fill('TEA-001-100');
+  await page.getByLabel('variant name').fill('100 g pouch');
+  await page.getByLabel('barcode', {exact:true}).fill('1234567890123');
+  await page.getByLabel('mrp minor').fill('22000');
+  await page.getByLabel('purchase minor').fill('13000');
+  await page.getByLabel('sell minor').fill('20000');
+  await page.getByRole('button', {name:'Save variant'}).click();
+  await expect(page.getByText('Leaf tea · 100 g pouch')).toBeVisible({timeout:30000});
+  await page.getByLabel('product sku').fill('TEA-001');
+  await page.getByLabel('product name').fill('Leaf tea');
+  await page.getByLabel('category').fill('Grocery');
+  await page.getByLabel('variant sku').fill('TEA-001-500');
+  await page.getByLabel('variant name').fill('500 g pouch');
+  await page.getByLabel('sell minor').fill('60000');
+  await page.getByLabel('Generate an internal barcode').check();
+  await page.getByRole('button', {name:'Save variant'}).click();
+  await expect(page.getByText('Leaf tea · 500 g pouch')).toBeVisible({timeout:30000});
+  await expect(page.getByText(/POS[A-F0-9]{20}/)).toBeVisible();
+  const dataUrl = await page.evaluate(() => {
+    const canvas = document.createElement('canvas'); canvas.width=4; canvas.height=4;
+    canvas.getContext('2d')!.fillRect(0,0,4,4);
+    return canvas.toDataURL('image/png');
+  });
+  await page.getByLabel('Upload product image').setInputFiles({
+    name:'tea.png',mimeType:'image/png',buffer:Buffer.from(dataUrl.split(',')[1],'base64')
+  });
+  await expect(page.getByRole('img', {name:'Leaf tea product'}).first()).toBeVisible({timeout:30000});
+  const downloadPromise = page.waitForEvent('download');
+  await page.getByRole('button', {name:'Export CSV'}).click();
+  const download = await downloadPromise;
+  expect(download.suggestedFilename()).toBe('catalog.csv');
+  await page.getByLabel('Import catalogue CSV').setInputFiles(await download.path());
+  await expect(page.getByText('0 variants created, 2 updated.')).toBeVisible({timeout:30000});
+  await page.getByRole('button', {name:'Remove image'}).click();
+  await expect(page.getByRole('img', {name:'Leaf tea product'})).toHaveCount(0);
   expect((await new AxeBuilder({page}).analyze()).violations).toEqual([]);
 });

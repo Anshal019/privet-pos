@@ -31,8 +31,8 @@ Checkboxes track independent acceptance tasks. P00 research is a planning delive
 
 ## P05 Products
 
-- [ ] Round-trip SKU and variant import/export.
-- [ ] Reject invalid units and ambiguous barcode imports.
+- [x] Round-trip SKU and variant import/export.
+- [x] Reject invalid units and ambiguous barcode imports.
 
 ## P06 Billing
 

@@ -51,6 +51,13 @@ button.primary {
 button.primary:hover {
   background: #103b30;
 }
+.product-image {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  border-radius: 8px;
+  background: white;
+}
 button.danger {
   background: #922f2f;
   color: white;
@@ -300,6 +307,12 @@ select {
 }
 input[aria-invalid="true"] {
   border-color: #a02c26;
+}
+input[type="checkbox"] {
+  width: 22px;
+  min-height: 22px;
+  height: 22px;
+  padding: 0;
 }
 .quantity {
   max-width: 120px;

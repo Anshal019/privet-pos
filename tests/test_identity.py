@@ -144,7 +144,7 @@ def test_v2_identity_migration_preserves_encrypted_backup(tmp_path):
     database.commit()
     database.close()
     migrated = connect(path, key)
-    assert migrated.execute("PRAGMA user_version").fetchone()[0] == 3
+    assert migrated.execute("PRAGMA user_version").fetchone()[0] == 4
     assert migrated.execute("SELECT created_at FROM installation").fetchone()[0] == "original"
     migrated.close()
     backups = list(tmp_path.glob("legacy.pre-v3-*.db"))
